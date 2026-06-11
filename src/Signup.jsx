@@ -36,40 +36,54 @@ const Signup = () => {
   return (
     <div className="auth-wrapper">
       <div className="auth-card">
-        <div className="auth-logo">🌱</div>
         <h2>Create your account</h2>
-        <p className="auth-subtitle">Start your wellness journey today</p>
+        <p className="auth-sub">Start your wellness journey today</p>
 
         {error && <p className="auth-error">{error}</p>}
 
-        <form onSubmit={handleSignup} className="auth-form">
-          <input
-            type="text"
-            placeholder="Full name"
-            value={name}
-            onChange={e => setName(e.target.value)}
-            required
-          />
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={e => setEmail(e.target.value)}
-            required
-          />
-          <input
-            type="password"
-            placeholder="Password (min 6 characters)"
-            value={password}
-            onChange={e => setPassword(e.target.value)}
-            required
-          />
-          <button type="submit" disabled={loading}>
-            {loading ? 'Creating account...' : 'Sign Up'}
+        <form onSubmit={handleSignup}>
+          <div className="auth-field">
+            <label htmlFor="name">Full Name</label>
+            <input
+              id="name"
+              type="text"
+              placeholder="Jane Doe"
+              value={name}
+              onChange={e => setName(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="auth-field">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="auth-field">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              placeholder="Min 6 characters"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              required
+            />
+          </div>
+
+          <button type="submit" className="btn-primary" disabled={loading}>
+            {loading ? 'Creating account…' : 'Sign Up'}
           </button>
         </form>
 
-        <p className="auth-switch">
+        <p className="auth-footer">
           Already have an account? <Link to="/login">Log in</Link>
         </p>
       </div>
