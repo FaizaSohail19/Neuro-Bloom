@@ -1,4 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { auth, db } from './firebase';
+import { onAuthStateChanged, signOut } from 'firebase/auth';
+import { collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from 'firebase/firestore';
+import { useNavigate } from 'react-router-dom';
 import './AIChat.css';
 
 const SUGGESTIONS = [
@@ -13,13 +17,55 @@ const AIChat = () => {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [user, setUser] = useState(null);
   const bottomRef = useRef(null);
   const textareaRef = useRef(null);
-  const chatRef = useRef(null);
+  const navigate = useNavigate();
+
+  // Auth state listener
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      if (!currentUser) {
+        navigate('/login');
+      } else {
+        setUser(currentUser);
+      }
+    });
+    return unsubscribe;
+  }, [navigate]);
+
+  // Load chat history from Firestore
+  useEffect(() => {
+    if (!user) return;
+
+    const q = query(
+      collection(db, 'users', user.uid, 'messages'),
+      orderBy('createdAt', 'asc')
+    );
+
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const msgs = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+      setMessages(msgs);
+    });
+
+    return unsubscribe;
+  }, [user]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading]);
+
+  const saveMessage = async (role, text) => {
+    if (!user) return;
+    await addDoc(collection(db, 'users', user.uid, 'messages'), {
+      role,
+      text,
+      createdAt: serverTimestamp(),
+    });
+  };
 
   const sendMessage = async (text) => {
     const userText = text || input.trim();
@@ -27,9 +73,10 @@ const AIChat = () => {
 
     setInput('');
     setError('');
-    const newMessages = [...messages, { role: 'user', text: userText }];
-    setMessages(newMessages);
     setLoading(true);
+
+    // Save user message to Firestore
+    await saveMessage('user', userText);
 
     try {
       const response = await fetch("/api/chat", {
@@ -46,16 +93,16 @@ const AIChat = () => {
         } else {
           setError("Something went wrong. Please try again.");
         }
-        setMessages(prev => prev.slice(0, -1));
         return;
       }
 
       const aiText = data.candidates[0].content.parts[0].text;
-      setMessages(prev => [...prev, { role: 'ai', text: aiText }]);
+
+      // Save AI message to Firestore
+      await saveMessage('ai', aiText);
     } catch (err) {
       console.error(err);
       setError("Something went wrong. Please check your connection and try again.");
-      setMessages(prev => prev.slice(0, -1));
     } finally {
       setLoading(false);
     }
@@ -77,6 +124,11 @@ const AIChat = () => {
     }
   };
 
+  const handleLogout = async () => {
+    await signOut(auth);
+    navigate('/login');
+  };
+
   return (
     <div className="chat-wrapper">
       <div className="chat-container">
@@ -87,10 +139,14 @@ const AIChat = () => {
             <h3>Bloom</h3>
             <p>AI Psychology Companion</p>
           </div>
-          <div className="chat-status" />
+          {user && (
+            <button className="logout-btn" onClick={handleLogout}>
+              Log out
+            </button>
+          )}
         </div>
 
-        <div className="chat-messages" ref={chatRef}>
+        <div className="chat-messages">
           {messages.length === 0 && !loading ? (
             <div className="chat-empty">
               <span className="empty-icon">🌿</span>
@@ -110,7 +166,7 @@ const AIChat = () => {
           ) : (
             <>
               {messages.map((msg, i) => (
-                <div key={i} className={`msg ${msg.role}`}>
+                <div key={msg.id || i} className={`msg ${msg.role}`}>
                   <div className="msg-avatar">
                     {msg.role === 'ai' ? '🌱' : '🙂'}
                   </div>
