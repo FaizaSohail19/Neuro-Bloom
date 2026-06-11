@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* ── Design Tokens ── */
+:root {
+  --cream:       #F5F0E8;
+  --cream-dark:  #EDE6D6;
+  --sage:        #7A9E7E;
+  --sage-light:  #A8C5AB;
+  --sage-dark:   #4E7153;
+  --terra:       #C4714A;
+  --terra-light: #E0956E;
+  --terra-dark:  #8F4E30;
+  --charcoal:    #2C2C2C;
+  --charcoal-mid:#4A4A4A;
+  --warm-white:  #FDFAF5;
+  --muted:       #7A7268;
+
+  --glass-bg:    rgba(253, 250, 245, 0.12);
+  --glass-border:rgba(253, 250, 245, 0.22);
+  --glass-shadow:0 8px 32px rgba(44, 44, 44, 0.18);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Lora', Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  background: #1a1f18;
+  color: var(--warm-white);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient background gradient */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(122,158,126,0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(196,113,74,0.14) 0%, transparent 55%),
+    linear-gradient(160deg, #1a1f18 0%, #141a12 50%, #1c1810 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── Shared glass card ── */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+}
+
+/* ── Form elements ── */
+input, select, textarea {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--warm-white);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  width: 100%;
+  transition: border-color 0.2s, background 0.2s;
+  outline: none;
+}
+
+input::placeholder { color: rgba(253,250,245,0.4); }
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--sage-light);
+  background: rgba(255,255,255,0.12);
+}
+
+select option {
+  background: #2c3028;
+  color: var(--warm-white);
+}
+
+/* ── Primary button ── */
+.btn-primary {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--warm-white);
+  background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 28px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+/* ── Utility ── */
+.page-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 20px 80px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up { animation: fadeUp 0.6s ease both; }

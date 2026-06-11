@@ -1,0 +1,87 @@
+.auth-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px 80px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(253, 250, 245, 0.07);
+  border: 1px solid rgba(253, 250, 245, 0.16);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.28);
+  padding: 40px 36px;
+  animation: fadeUp 0.5s ease both;
+}
+
+.auth-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin: 0 0 6px;
+}
+
+.auth-card .auth-sub {
+  font-size: 0.88rem;
+  color: rgba(253, 250, 245, 0.48);
+  margin: 0 0 28px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.auth-field label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(253, 250, 245, 0.55);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.auth-card .btn-primary {
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px;
+}
+
+.auth-card .auth-footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(253, 250, 245, 0.45);
+}
+
+.auth-card .auth-footer a {
+  color: var(--sage-light);
+  text-decoration: none;
+}
+
+.auth-card .auth-footer a:hover {
+  text-decoration: underline;
+}
+
+.auth-error {
+  background: rgba(196, 113, 74, 0.18);
+  border: 1px solid rgba(196, 113, 74, 0.4);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  color: var(--terra-light);
+  margin-bottom: 16px;
+}
+
+.auth-divider {
+  height: 1px;
+  background: rgba(253, 250, 245, 0.1);
+  margin: 24px 0;
+}

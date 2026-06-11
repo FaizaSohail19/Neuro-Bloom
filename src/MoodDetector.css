@@ -1,0 +1,105 @@
+.mood-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px 80px;
+}
+
+.mood-card {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(253, 250, 245, 0.07);
+  border: 1px solid rgba(253, 250, 245, 0.16);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.28);
+  padding: 40px 36px;
+  animation: fadeUp 0.5s ease both;
+}
+
+.mood-card .quiz-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage-light);
+  margin: 0 0 8px;
+  display: block;
+}
+
+.mood-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin: 0 0 8px;
+}
+
+.mood-card .mood-sub {
+  font-size: 0.88rem;
+  color: rgba(253, 250, 245, 0.48);
+  margin: 0 0 28px;
+  line-height: 1.6;
+}
+
+.mood-input-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.mood-input-row input {
+  flex: 1;
+}
+
+.mood-input-row .btn-primary {
+  white-space: nowrap;
+  padding: 11px 20px;
+  flex-shrink: 0;
+}
+
+.mood-hint {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: rgba(253, 250, 245, 0.32);
+}
+
+.mood-feedback {
+  margin-top: 28px;
+  border-radius: var(--radius-md);
+  padding: 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeUp 0.4s ease both;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+}
+
+.mood-emoji {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.mood-feedback p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgba(253, 250, 245, 0.72);
+  margin: 0;
+}
+
+.mood-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: capitalize;
+  padding: 3px 12px;
+  border-radius: 20px;
+  background: rgba(122, 158, 126, 0.2);
+  color: var(--sage-light);
+  border: 1px solid rgba(122, 158, 126, 0.3);
+  align-self: flex-start;
+}
